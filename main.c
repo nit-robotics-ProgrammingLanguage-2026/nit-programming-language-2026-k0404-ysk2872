@@ -1,15 +1,20 @@
 #include <stdio.h>
 
 int main(void) {
-    /* 課題0404: 入力されたintのデータxに+100したx+100の逆数を，doubleとして計算し，小数点以下15桁として表示するプログラムを書け．*/
-    long long i;
-    double temp;
-    long long result;
+    int x;
 
-    scanf("%lld", &i);
-    temp = (double)i * 1.08;
-    result = (long long)temp;
-    printf("%lld", result);
-    
+    if (scanf("%d", &x) != 1) {
+        return 1;
+    }
+
+    /* x + 100 == 0（ゼロ除算）になるケースを弾く */
+    if (x == -100) {
+        fprintf(stderr, "Error: division by zero\n");
+        return 1;
+    }
+
+    double ans = 1.0 / ((double)x + 100.0);
+    printf("%.15f\n", ans);
+
     return 0;
 }
